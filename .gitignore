@@ -1,5 +1,11 @@
 # .gitignore
 
+# audio files
+answer.mp3
+caption.mp3
+direction.mp3
+voice_recog.wav
+
 # Virtual environment
 .venv/
 
