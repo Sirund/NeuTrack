@@ -54,11 +54,11 @@ class APIService(VoiceComputing):
         return directions
     
     def get_path(self, destination):
-        button = Button(16)
-        # button = False 
+        #button = Button(16)
+        button = False 
         print(f'destination: {destination}')
         end_location = destination
-        while not button.is_pressed:
+        while not button:
             try:
                 # lat, lng = self.gps.get_location()
                 lat, lng = -7.289064, 112.765995
@@ -84,7 +84,7 @@ class APIService(VoiceComputing):
                     instruction += f" maju selama {step['duration']['text']}"
                     print(instruction)
                     self.text2speech(instruction, "direction")
-                    if button.is_pressed:
+                    if button:
                         break
         
             except TypeError as e:
@@ -145,6 +145,6 @@ if __name__ == '__main__':
     # elif func[0] == 'get_path':
     #     api_service.get_path(destination=func[1])
         
-    api_service.get_path("ITS Surabaya")
-    # api_service.get_vision()
-    # api_service.get_answer("siapa nama presiden indonesia")
+    #api_service.get_path("ITS Surabaya")
+    api_service.get_vision()
+    #api_service.get_answer("siapa nama presiden indonesia")
