@@ -12,7 +12,6 @@ class VoiceComputing():
         pygame.mixer.init()
         self.stt_url = "https://api.prosa.ai/v2/speech/stt"
         self.stt_api = "eyJhbGciOiJSUzI1NiIsImtpZCI6Ik5XSTBNemRsTXprdE5tSmtNaTAwTTJZMkxXSTNaamN0T1dVMU5URmxObVF4Wm1KaSIsInR5cCI6IkpXVCJ9.eyJhcHBsaWNhdGlvbl9pZCI6MzkxODA2LCJsaWNlbnNlX2tleSI6IjZiZjFkYmQ5LTk4Y2UtNGY1ZC1iNTY4LTU1YTYwZmRhZTI5ZSIsInVuaXF1ZV9rZXkiOiJjM2IyMTQxOC03MjkzLTRlYzAtOWIzYi0zYThlNDRhNGJlYmIiLCJwcm9kdWN0X2lkIjo1LCJhdWQiOiJhcGktc2VydmljZSIsInN1YiI6ImM4MGY4YWU0LTMwODctNGU4Yy04MTZmLTlkYmVmNGVkMGVjYiIsImlzcyI6ImNvbnNvbGUiLCJpYXQiOjE3MjU3ODQ5MzB9.RAXGzkGoEFlvTpa2LLudC1FS4I31O7CJdJWgEWirQm0iA8LRXpK5aFZgefSOXYg_qgfykz3WftamHKoUe9rtIqQhM2fGk75vpZt7BnnVtC-ITlXn7LmCn4mL621tt_l4m5VpMb65HEJHrSP_rT2VV0F0XFM_ODJi-MhfwDVoVF_0bOrLnXc1Rnp09R1MMSYn0PhZorjmdzGTqEQvhN5QcHNuqLewzcsm2tjmF7kt0udEv_R--M2tzUbX3rW0TyKKE60YpmUuGu2fE9Gu2ruZU-zY53FElDUiVEfzWmv3MCqmfxuK3m8ufzJYkpAKG8j4gEHEZ7LtbahgC9-qwjHjmQ"
-        self.filename = "voice_recog.wav"
 
     def text2speech(self, message, tipe, long_text=False):
         if long_text:
@@ -30,7 +29,8 @@ class VoiceComputing():
         while pygame.mixer.music.get_busy():
             continue
 
-    def speech2text(self) -> dict:
+    def speech2text(self, filename="voice_recog.wav") -> dict:
+        self.filename = filename
         self.record_audio()
         job = self.submit_stt_request()
 
