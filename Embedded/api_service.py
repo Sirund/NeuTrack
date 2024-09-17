@@ -63,8 +63,8 @@ class APIService(VoiceComputing):
                 # lat, lng = self.gps.get_location()
                 lat, lng = -7.289064, 112.765995
                 if (lat == 0.0) and (lng == 0.0):
-                    print("gps lost signal")
-                    self.text2speech("gps lost signal", "direction")
+                    print("Sinyal GPS hilang")
+                    self.text2speech("Sinyal GPS hilang", "error_gps")
                     break
 
                 start_location = f"{lat},+{lng}"
@@ -86,10 +86,9 @@ class APIService(VoiceComputing):
                     self.text2speech(instruction, "direction")
                     if button.is_pressed:
                         break
-        
             except TypeError as e:
-                print(f"An error occurred: {e}")
-                self.text2speech(f"error to get path", "direction")
+                print(f"Gagal menentukan arah")
+                self.text2speech(f"Gagal menentukan arah", "error_direction")
                 break
 
     def get_answer(self, question):
