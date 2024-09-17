@@ -1,10 +1,15 @@
 # .gitignore
 
 # audio files
-answer.mp3
-caption.mp3
-direction.mp3
+# mode.mp3
+# answer.mp3
+# caption.mp3
+# assistant.mp3
+# direction.mp3
+# error_mode.mp3
+# repeat_mode.mp3
 voice_recog.wav
+*.mp3
 
 # Virtual environment
 .venv/
