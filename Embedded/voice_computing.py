@@ -19,6 +19,8 @@ class VoiceComputing():
             pygame.mixer.music.load("wait.mp3")
             pygame.mixer.music.play()
             while pygame.mixer.music.get_busy():
+                if button.is_pressed:
+                    break
                 continue
 
         tts = gTTS(text=message, lang='id')
@@ -41,7 +43,6 @@ class VoiceComputing():
     def record_audio(self, duration: int = 5, fs: int = 44100):
         button = Button(25)
         p = pyaudio.PyAudio()
-        print("Recording...")
 
         # Open a new stream
         stream = p.open(format=pyaudio.paInt16,
@@ -52,9 +53,11 @@ class VoiceComputing():
 
         frames = []
         
-        #button.wait_for_press()
-        #while button.is_pressed:
-        for _ in range(0, int(fs/1024 * duration)):
+        button.wait_for_press()
+        print("Recording...")
+        
+        while button.is_pressed:
+        #for _ in range(0, int(fs/1024 * duration)):
             data = stream.read(1024)
             frames.append(data)
 

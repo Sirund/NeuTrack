@@ -103,7 +103,7 @@ class Neutrack(APIService):
         self.get_answer(question)
         
     def perception(self):
-        #self.get_img("captured_image")
+        self.get_img("captured_image")
         self.get_vision()
 
 if __name__=='__main__':
