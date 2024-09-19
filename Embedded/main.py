@@ -99,11 +99,12 @@ class Neutrack(APIService):
         
     def assistant(self):
         question = self.speech_recog("Masukkan pertanyaan Anda", "assistant")
-        self.api_service.get_answer(question)
+        print(f"pertanyaan: {question}")
+        self.get_answer(question)
         
     def perception(self):
-        self.api_service.get_img("captured_image")
-        self.api_service.get_vision()
+        #self.get_img("captured_image")
+        self.get_vision()
 
 if __name__=='__main__':
     main = Neutrack() 
