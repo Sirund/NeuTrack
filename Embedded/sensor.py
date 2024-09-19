@@ -1,7 +1,9 @@
 import serial
 import pynmea2
 from gpiozero import DistanceSensor, Buzzer, Button, OutputDevice
-# from gpiozero.pins.pigpio import PiGPIOFactory
+#from gpiozero.pins.pigpio impor        t PiGPIOFactory
+#import warnings
+#warnings.filterwarnings("ignore")
 
 class Sensor():
     def __init__(self):        
@@ -13,21 +15,26 @@ class Sensor():
 
     def get_obstacle(self):
         #ultrasonic
-        ultrasonic = DistanceSensor(echo=27, trigger=17)
+        #factory=PiGPIOFactory
+        print("obstacle")
+        ultrasonic = DistanceSensor(echo=23, trigger=24)
 
         #buzzer
-        buzzer = Buzzer(23)
+        buzzer = Buzzer(16)
         
         #button
-        button = Button(16)
+        button = Button(25)
         #while not button.is_pressed:
-        while button.is_pressed:
-            # dist = ultrasonic.distance
-            # print(f"distance: {dist:.1f}")
+        while True:
+            print("while")
+            print(ultrasonic.distance * 100)
+            #print(f"distance: {dist:.1f}") 
             if ultrasonic.distance < 0.7:
+                print("if")
                 buzzer.on()
                 print("in range")
             else:
+                print("else")
                 buzzer.off()
                 print("out of range")
         
@@ -36,19 +43,20 @@ class Sensor():
     def get_location(self):
         dataout = pynmea2.NMEAStreamReader()
         data = self.gps_serial.readline()
-        if data[0:6] == b"$GPRMC":
-            try:
-                msg = pynmea2.parse(data.decode('utf-8'))
-                lat = msg.latitude
-                lng = msg.longitude
-                print(f"Latitude: {lat}, Longitude: {lng}")
-                return lat, lng
-            except pynmea2.ParseError as e:
-                print(f"Parse error: {e}")
-                return 0.0, 0.0
+        while data is None or (data[0:6] != b"$GPRMC" and data[0:6] != b"$GPGGA" and data[0:6] != b"$GPGLL"):
+            data = self.gps_serial.readline()
+        try:
+            msg = pynmea2.parse(data.decode('utf-8'))
+            lat = msg.latitude
+            lng = msg.longitude
+            print(f"Latitude: {lat}, Longitude: {lng}")
+            return lat, lng
+        except pynmea2.ParseError as e:
+            print(f"Parse error: {e}")
+            return 0.0, 0.0
                 
 if __name__=='__main__':
         sensor=Sensor()
-        sensor.get_obstacle()
+        sensor.get_location()
         
 
