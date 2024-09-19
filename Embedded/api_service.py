@@ -145,5 +145,5 @@ if __name__ == '__main__':
     #     api_service.get_path(destination=func[1])
         
     #api_service.get_path("ITS Surabaya")
-    api_service.get_vision()
-    #api_service.get_answer("siapa nama presiden indonesia")
+    #api_service.get_vision()
+    api_service.get_answer("siapa nama presiden indonesia")
