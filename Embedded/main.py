@@ -1,12 +1,13 @@
 import os
 import cv2
 import threading
+import traceback
 # from sensor import Sensor
 from api_service import APIService
 # from deepface_ags.deepface import Deepface
 from voice_computing import VoiceComputing
 
-class Neutrack(VoiceComputing):
+class Neutrack(APIService):
     def __init__(self):
         super().__init__()
         self.thread_direction = None
@@ -79,16 +80,19 @@ class Neutrack(VoiceComputing):
     def directions(self):
         try:
             destination = self.speech_recog("Masukkan tujuan Anda", "destination")
+            print(f"tujuan: {destination}")
 
             # self.thread_ultrasonic = threading.Thread(target=self.sensor.get_obstacle)
-            self.thread_diection = threading.Thread(target=self.api_service.get_path, args=(destination,))
+            self.thread_direction = threading.Thread(target=self.get_path, args=(destination,))
 
             self.thread_direction.start()
             # self.thread_ultrasonic.start()
 
             self.thread_direction.join()
             # self.thread_ultrasonic.join()
-        except:
+        except Exception as e:
+            print(f"An error occurred: ", e)
+            traceback.print_exc()
             print("Maaf tujuan Anda tidak ditemukan")
             self.text2speech("Maaf tujuan Anda tidak ditemukan", "error_direction")
             self.directions()

@@ -15,7 +15,7 @@ class APIService(VoiceComputing):
     def __init__(self):	
         super().__init__()
         #Firebase config
-        # self.gps = Sensor()
+        self.gps = Sensor()
         firebaseConfig = {
             "apiKey": "AIzaSyB-sRD6NtNY4-YmzL99uVLjhDmxrTEdZpU",
             "authDomain": "tracking-70c66.firebaseapp.com",
@@ -60,8 +60,8 @@ class APIService(VoiceComputing):
         end_location = destination
         while not button:
             try:
-                # lat, lng = self.gps.get_location()
-                lat, lng = -7.289064, 112.765995
+                lat, lng = self.gps.get_location()
+                #lat, lng = -7.289064, 112.765995
                 if (lat == 0.0) and (lng == 0.0):
                     print("Sinyal GPS hilang")
                     self.text2speech("Sinyal GPS hilang", "error_gps")

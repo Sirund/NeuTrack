@@ -15,7 +15,7 @@ class Sensor():
 
     def get_obstacle(self):
         #ultrasonic
-        ultrasonic = DistanceSensor(echo=23, trigger=24)
+        #ultrasonic = DistanceSensor(echo=23, trigger=24)
 
         #buzzer
         buzzer = Buzzer(16)
@@ -23,11 +23,12 @@ class Sensor():
         #button
         button = Button(25)
         
-        while not button.is_pressed:
-        #while True:
-            print(f"obstacle: {ultrasonic.distance}")
+        #while not button.is_pressed:
+        while True:
+            #print(f"obstacle: {ultrasonic.distance}")
             #print(f"distance: {dist:.1f}") 
-            if ultrasonic.distance < 0.7:
+            #if ultrasonic.distance < 0.7:
+            if button.is_pressed:
                 buzzer.on()
                 print("in range")
             else:

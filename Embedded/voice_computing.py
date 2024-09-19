@@ -52,9 +52,9 @@ class VoiceComputing():
 
         frames = []
         
-        button.wait_for_press()
-
-        while button.is_pressed:
+        #button.wait_for_press()
+        #while button.is_pressed:
+        for _ in range(0, int(fs/1024 * duration)):
             data = stream.read(1024)
             frames.append(data)
 
