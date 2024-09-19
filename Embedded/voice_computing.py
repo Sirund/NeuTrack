@@ -5,6 +5,7 @@ import base64
 import pyaudio
 import requests
 from gtts import gTTS
+from gpiozero import Button
 from typing import Optional
 
 class VoiceComputing():
@@ -38,6 +39,7 @@ class VoiceComputing():
             return job["result"]['data'][0]['transcript']
         
     def record_audio(self, duration: int = 5, fs: int = 44100):
+        button = Button(25)
         p = pyaudio.PyAudio()
         print("Recording...")
 
@@ -49,8 +51,10 @@ class VoiceComputing():
                         frames_per_buffer=1024)
 
         frames = []
+        
+        button.wait_for_press()
 
-        for _ in range(0, int(fs / 1024 * duration)):
+        while button.is_pressed:
             data = stream.read(1024)
             frames.append(data)
 
