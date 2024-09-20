@@ -98,7 +98,10 @@ class APIService(VoiceComputing):
         response = model.generate_content(quest)
         answer = response.text.replace("*", "")
         print(answer)
-        self.text2speech(answer, "answer", True)
+        try:
+            self.text2speech(answer, "answer", True)
+        except Exception as e:
+            print(f"error: {e}")
 
     def get_caption(self):
         with open("captured_image.jpg", "rb") as f:
@@ -106,31 +109,15 @@ class APIService(VoiceComputing):
         response = requests.post(self.caption_url, headers=self.caption_headers, data=data)
         text = response.json()[0]['generated_text']
         print(text)
-        
-    def get_img(self, name):
-        cap = cv2.VideoCapture(0)
-        if not cap.isOpened():
-            print("Error: Could not open camera.")
-            self.text2speech("Error: Could not open camera.")
-            self.select_mode()
-        
-        ret, frame = cap.read()
-        if ret:
-            if name == "captured_image":
-                cv2.imwrite(f'{name}.jpg', frame)
-                print(f"Image saved as '{name}.jpg'")
-            else:
-                cv2.imwrite(f'/deepface_ags/database/{name}/{name}.jpg', frame)
-                print(f"Image saved as '{name}.jpg'")                
-
-        cap.release()
 
     def get_vision(self):
+        print("get vision")
         img = PIL.Image.open("captured_image.jpg")
         model = genai.GenerativeModel('gemini-1.5-flash')
         response = model.generate_content(["ini adalah apa yang ada di hadapan orang buta, jelaskan dengan baik agar dia mengetahui apa yang ada dihadapannya", img])
-        print(response.text)
-        self.text2speech(response.text, "caption", True)
+        answer = response.text.replace("*", "")
+        print(answer)
+        self.text2speech(answer, "caption", True)
 
 if __name__ == '__main__':
     api_service = APIService()

@@ -26,10 +26,10 @@ class Neutrack(APIService):
         try:
             mode = self.speech_recog("Masukkan mode yang anda inginkan", "mode")
             print(f"mode: {mode}")
-            self.text2speech(mode, "mode")
+            self.text2speech(mode, "choice")
             if "tunjukkan jalan" in mode:
                 self.directions()
-            elif "halo gemini" in mode:
+            elif "asisten" in mode:
                 self.assistant()
             elif "halo dunia" in mode:
                 self.perception()
@@ -40,8 +40,8 @@ class Neutrack(APIService):
                 name = self.speech_recog("Masukkan nama teman anda", "firend")
                 self.get_img(name)
             else:
-                print("Maaf, mode tidak ditemukan. Silahkan ulangi pilihan Anda")
-                self.text2speech("Maaf, mode tidak ditemukan. Silahkan ulangi pilihan Anda", "repeat_mode")
+                print("Maaf, mode tidak ditemukan.")
+                self.text2speech("Maaf, mode tidak ditemukan.", "repeat_mode")
                 self.choice_mode()
         except:
             print("Maaf suara Anda kurang jelas")
@@ -55,7 +55,7 @@ class Neutrack(APIService):
         if not cap.isOpened():
             print("Error: Could not open camera.")
             self.text2speech("Error: Could not open camera.")
-            self.select_mode()
+            self.choice_mode()
         
         ret, frame = cap.read()
         if ret:
@@ -75,7 +75,7 @@ class Neutrack(APIService):
                     print(f"Image saved as '{name}.jpg'")                
 
         cap.release()
-        cap.destroyAllWindow()
+        cv2.destroyAllWindows()
 
     def directions(self):
         try:
@@ -100,11 +100,17 @@ class Neutrack(APIService):
     def assistant(self):
         question = self.speech_recog("Masukkan pertanyaan Anda", "assistant")
         print(f"pertanyaan: {question}")
+        quest = f"pertanyaan Anda adalah "
+        quest += question
+        self.text2speech(quest, "question")
         self.get_answer(question)
         
     def perception(self):
-        self.get_img("captured_image")
-        self.get_vision()
+        try: 
+            self.get_img("captured_image")
+            self.get_vision()
+        except Exception as e:
+            print(f"An error occurred: ", e)
 
 if __name__=='__main__':
     main = Neutrack() 

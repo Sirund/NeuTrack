@@ -15,6 +15,7 @@ class VoiceComputing():
         self.stt_api = "eyJhbGciOiJSUzI1NiIsImtpZCI6Ik5XSTBNemRsTXprdE5tSmtNaTAwTTJZMkxXSTNaamN0T1dVMU5URmxObVF4Wm1KaSIsInR5cCI6IkpXVCJ9.eyJhcHBsaWNhdGlvbl9pZCI6MzkxODA2LCJsaWNlbnNlX2tleSI6IjZiZjFkYmQ5LTk4Y2UtNGY1ZC1iNTY4LTU1YTYwZmRhZTI5ZSIsInVuaXF1ZV9rZXkiOiJjM2IyMTQxOC03MjkzLTRlYzAtOWIzYi0zYThlNDRhNGJlYmIiLCJwcm9kdWN0X2lkIjo1LCJhdWQiOiJhcGktc2VydmljZSIsInN1YiI6ImM4MGY4YWU0LTMwODctNGU4Yy04MTZmLTlkYmVmNGVkMGVjYiIsImlzcyI6ImNvbnNvbGUiLCJpYXQiOjE3MjU3ODQ5MzB9.RAXGzkGoEFlvTpa2LLudC1FS4I31O7CJdJWgEWirQm0iA8LRXpK5aFZgefSOXYg_qgfykz3WftamHKoUe9rtIqQhM2fGk75vpZt7BnnVtC-ITlXn7LmCn4mL621tt_l4m5VpMb65HEJHrSP_rT2VV0F0XFM_ODJi-MhfwDVoVF_0bOrLnXc1Rnp09R1MMSYn0PhZorjmdzGTqEQvhN5QcHNuqLewzcsm2tjmF7kt0udEv_R--M2tzUbX3rW0TyKKE60YpmUuGu2fE9Gu2ruZU-zY53FElDUiVEfzWmv3MCqmfxuK3m8ufzJYkpAKG8j4gEHEZ7LtbahgC9-qwjHjmQ"
 
     def text2speech(self, message, tipe, long_text=False):
+        button = Button(25)
         if long_text:
             pygame.mixer.music.load("wait.mp3")
             pygame.mixer.music.play()
@@ -44,6 +45,9 @@ class VoiceComputing():
         button = Button(25)
         p = pyaudio.PyAudio()
 
+        button.wait_for_press()
+        print("Recording...")
+        
         # Open a new stream
         stream = p.open(format=pyaudio.paInt16,
                         channels=1,
@@ -53,16 +57,12 @@ class VoiceComputing():
 
         frames = []
         
-        button.wait_for_press()
-        print("Recording...")
-        
         while button.is_pressed:
         #for _ in range(0, int(fs/1024 * duration)):
             data = stream.read(1024)
             frames.append(data)
 
         # Stop and close the stream
-        print("Recording finished.")
         stream.stop_stream()
         stream.close()
         p.terminate()
@@ -73,6 +73,8 @@ class VoiceComputing():
             wf.setsampwidth(p.get_sample_size(pyaudio.paInt16))
             wf.setframerate(fs)
             wf.writeframes(b''.join(frames))
+        
+        print("Recording finished.")
 
     def submit_stt_request(self) -> dict:
         with open(self.filename, "rb") as f:
